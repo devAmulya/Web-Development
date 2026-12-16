@@ -1,0 +1,321 @@
+Lecture61 Learning : 
+# Lib : focuses on one thing , framework : catters various at a time
+1) what?(2011, 2013 open source)
+#React is a JS UI Lib (but also has uses like frameworks)
+#Focuses on single page application.lec
+2) why?
+#component based/Modular(reuse)
+#Virtual DOM(lightweight copy)
+#single page application -> dynamic updation
+#state management
+#use props for data transfer
+#hooks - react features
+3) Vite tool - Fast frontend build tool
+4) Do setup by : 
+#npm create vite@latest 
+#cd my-react-app #npm install #npm run dev(will be mentioned)
+5) WIll create various files like : 
+#node_modules: includes all needed file
+#public - assets(static file - not build)
+#src - assets(include font, extra css file etc)
+#src - app and index file are app files(main react files(jsx) with their css files)
+#index.html - main html file
+6) npm run dev -> index.html(div->root : import) -> src -> main.jsx(renders) -> App.jsx(App.css and index.css for style)
+7) jsx - javascript xml - html + js code (strict html with closing tags)
+8) jsx converted to react -> html -> browser
+9) boiler plate code : type rafce + enter
+
+Lecture62 Learning : 
+#JSX(used in react) : stricter HTML - XML like JavaScript syntax
+#Always include closing tag for normal(non void) or void elements and also can use '/' in end of opening tag for void elements.
+#We need to write html code in a single container (empty : <></> or like div)
+since it returns a single container only(error for multiple so put a parent container for multiple)
+#We can write js code inside html by putting inside {}
+1) Components : its like a function, which gives some code like html
+2) Functional based Component and class based Component
+3) in function based, we create a component function returning html code (function needed to be export default)
+4) HTML class in jsx : define using className = '' since class is reserved for js
+5) we need to import any component through writing this in app.jsx <name/>
+6) we need to import any other resource mentionedd in src->assets(imported so its js)
+7) For css, we need to import it in its particular jsx file like import './Name.css'
+8) props : used to send data and access it
+9) these can be written in html(as attributes of component tag to pass data)
+10) receive data by adding parameter in component returning function and use it with '.' to select the attribute
+Ex : if name is passed like uname = "" , use {prop.uname} (js in html)
+We can send css style like that too
+
+Lecture 63 Learnings: 
+1) Hooks : helps in accessing react functionality
+2) useState hook : 
+3) Every component can maintain any state
+4) Ex: Count in a Counter 
+5) it provides state var(state stored) and state function(changes state)
+6) const [state,setState] = useState(0);
+setCount(count+1) put inside listener function of the event or in whatever way you want to change value
+7) import it from react to use it
+
+Lecture 64 Learnings : 
+1) Props Children: content inside component : <c>,</c> (non void) is send as children of props 
+use : props.children
+sending data from inside rather than just sending it through attributes
+You can give it as children attribute also but the later one is only used
+2) Higher order component(wrapper) usecase
+3) Passing a function to a components : define first, pass it as attribute with any property name
+receive through props and use '.'
+Use that function directly inside the components
+
+Learning 65 : State uplifting in react
+1) Data transfer: Parent can transfer state to child
+2) But to share state between two child, we use state uplifting
+# send data to parent , then to other child
+3) Create useState in parent and then pass its variable and change function to child as its attribute(props)
+# this will lead in updation of parent state in from child and can be shared to other child (same state as parent)
+
+Lecture 66: Conditional Rendering
+1) Decide on whether or which to render based on flag condition
+2) Can be achieved(4 methods) through : if else, ternary operator, logical operator, early return
+3) logical operator : use of && with false/true condition and component
+
+learning 67 : Event Handling
+1) It is done as simply as js
+2) use event listeners like onclick etc on selected element at a time 
+3) create function for the same
+4) Interview questions : <button onClick={alert("Button clicked")}> This is auto clicked(on rendering page)
+since function was not created but a command was passed , create anonymnous arrow function to prevent this
+5) This is called : Immediate invocation
+6) To stop event bubbling(event occur at button getting event for parent container during bubbling phase)
+7) Use e.stopPropagation(); 
+8) Did Change color project
+
+Lecture 68: 
+1) useEffect : react hook that generates side useEffect
+xyz event occur => side useEffect
+2) using useEffect snippet creates basic structure
+3) it include first , second , third
+4) first -> side effect function
+5) second -> clean up function inside return(after unmount of part of ui)
+6) third -> comma separated dependencies list
+On updation of these thing, side effect function runs
+7) replace this word with this things
+8) variation : 1 -- runs on every render
+without any dependencies or clean up function even mentioned
+## executes after rendering except for alert etc
+9) variation : 2 -- runs on only first render\
+give dependencies as empty(write dependencies [] but empty)
+10) variation : 3 -- runs on a dependencies (atleast runs one if value is given on dependencies variable)
+Ex: runs when button is clicked
+11) variation : 4 -- multiple dependencies
+if even a single dependencies change, effect is rendered
+12) variation : 5 -- with clean up function
+removes prev component
+removing useEffect in code result in re rendering just before removing actually on site resulting in showing clean up function code
+
+#Multiple use of useEffect is possible
+
+## main.jsx lies in <StrictMode> and it renders certain content twice as it specifies app is in development phase
+useEffect
+useState initializers
+constructors
+component render functions (in development)
+
+## since state variable is used in useState it re renders whole ui 
+
+Lecture 69 : useContext Hook -- 
+1) Prop-drilling : A prop passed from a parent to a deeply nested child (2+ levels) 
+is unnecessarily passed through intermediate child components.
+2) To prevent this practise (bad thing) : we use useContext
+3) useContext include three steps : 
+# create Context - use createContext()
+const UserContext = createContext();
+export {UserContext}
+# provide - wrap all child inside a provider 
+<UserContext.Provider> child </UserContext.Provider>
+Top most level child to be included 
+** Pass value now through provider wrapper
+# consume - use it inside wherever i want to use in a child
+import {UserContext} from '../App
+const user = useContext(UserContext);
+4) created a theme toggle button
+5) we can create multiple context  like nested context
+
+Lecture 70 : react router
+1) Route - Defines a path that directs navigation from one component/page to another.
+2) Install react router dom : npm i react-router-dom
+3) Import those needed router from react-router-dom
+
+(i) Browser router - It includes a array of all routes like {}
+#Each route consist of a path and element/component
+Adding path on original address takes you to that component
+Ex: xyz.com/ , xyz.com/about, xyz.com/about then '/about' is path
+{
+    path: "/",
+    element: <Home/>,
+},
+{
+    path: "/about",
+    element: <About/>
+}
+
+(ii) Provide router to router provider 
+<RouterProvider router = {router} />
+import Router provider from react-router-dom
+
+
+4) Parameter : usePara 
+Used to pass a paramter with a route
+add - ":/id" in path
+anything after / will be considered as id(example)
+You can access it inside the component through useParams()
+(i) route paramter - ':/id'
+(ii) query paramter - '/id = ___', id is key
+
+5) useNavigation hook : to go to another page without reload
+#import it from react-router-dom
+# instialize a const with it 
+inside variable pass path as parameter . Use event handling for buttons 
+
+6) nested routing : 
+we can get nested routing by using children along with path and element
+children take an array of routes as input
+# we need to use <outlet> tag in parent component to tell where to render content
+
+7) when we hit a random url address of our website, it generates a 404 not found error
+react shows a predefined page for the same if route not defined
+# we can use error boundary or errr element which shows a fallback ui if any error arise in whole application
+# or we can create a route with path * and NOT FOUND component as element
+at end of array
+
+
+## / represents the home page route; adding text after / creates a new URL path.\
+
+##we dont use anchor tag in react since it refreshes whole page 
+but react is used to built single page application
+# We use <Link> instead of <a> and to instead of href
+# import link from react-router-dom
+
+## mentioning of component including link outside react router results in internal issue
+# so mention it inside react router where you define path and element
+
+## Navlink is better to use instead of link for nav since it comes with active class
+isActive - automatically detects if link is active(current page and then can be used )
+# we can use this state to aplly style using js by either giving classname or directly apply style
+(conditional styling)
+# isPending - if route is currently loading , apply style
+
+lecture71 : React Hook Form -- 
+1) Provides various functionality and has better performance 
+because of lesser rendering (less boiler plate code)
+2) Install package npm i react-hook-form
+3) import react-hook-form packages : useFrom, SubmitHandler
+4) Always import dependencies in current project as they donot share their node modules among them(individual for all)
+5) const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
+6) To track the field, we need to link input field -- we use "register"
+ <input {...register('firstName')} />
+ data is link with name given in ''
+# we can provide condition/validation for daata submit with ',' separated list inside register
+#giving another array instead of direct value like {value: , message: },
+we can pass a error message (not visible)
+#we can even provide pattern (regular exp)
+7) handleSubmit : use to create a function which handles input "data" on submitting.
+8) formState includes state of form like errors, isSubmitting, isSubmitted etc flags
+erros : we use errors to display error message
+{errors.firstName && <p>{errors.firstName.message}}
+just after input register(for immediate rendering)
+# we can use this error to provide specific type of class to input or etc
+using conditional statement
+9) To prevent from multiple submittion during api call delay(as submit button can be presses again and again)
+we can use disabled in inpyt type submit to prevent this
+It disable submit button
+
+lecture72 : React Redux Toolkit
+1) Prop drilling : bad since it follows a hierarchy and if a shift is needed to be made
+, needed to redesign hierarchy tree.
+2) solve : centralized store to keep all states and anyone can access it if needed
+3) Terms : Action, Reducer, Slice, Store, State
+4) React Redux(old) - connect to redux store, current redux toolkit - redux logic
+5) Redux store - js object used as database in memory(here for states)
+6) Any effect originates through trigger
+(i) Action : object which considers event or event + additional info like payload
+wraps data
+(ii) Reducer : function - logic for data change or update
+take old state and action, gives new state
+(iii) slice : logic behind every feature state is stored here
+includes name, initial state, reducer function of that feature
+(iv) store : all state is stored here
+(v) state : data
+7) Process : 
+(i) INSTALLATION : npm install @reduxjs/toolkit react-redux
+(ii) create a store.js which configure store(inside redux folder) and counterSlice.js(inside features folder , can include multiple slice.js) which create slice(state + Reducers + Actions)
+(iii) wrap Provider with store and app.jsx in main.jsx
+# import provider from react-redux and store.js
+(iv) register reducer slice into store.js
+
+8) useSelector is used to get state from store.
+9) useDispatch() hook to dispatch action
+
+10)  createAsyncThunk : Purpose: Handle API calls/async logic.
+# create by givig to export const and a paramter passes(asynchronous function)
+# Handle in slice: use extraReducers for pending, fulfilled, rejected.
+# use through dispatch .
+
+lecture73: useRef Hook
+1) useState re renders the whole ui if state variable is updated through set function
+2) There are two usecase where we use useRef : 
+3) (not primary) Condition A : variable which persist value across re-renders(holds value change even after re render)
+4) useRef gives object where we can update value through content
+5) let a = useRef(0) a.current += 1;
+6) It doesnot re render but update internally(if nneeded to be shown in ui, re render is needed)
+7) Condition B : Access any element directly from dom and change/update it
+8) instead of using getElementById ,we access it directly
+# create a ref variable : let btnRef = useRef();
+# Link by giving ref parameter = variable_name : <button ref = btnRef>
+# use current and add parameter to be used : 
+btnRef.current.style.backgroundColor = "red";
+
+lecture 74 : useMemo Hook -- 
+1) useMemo : react hook for memoisation
+2) memoisation : if a problem is not solved , solve and store 
+&& if solved, use stored answer(no redoing of task)
+3) useMemo is used to prevent unnecessary expensive operation / task / calculation done repeatedly
+4) Works for only last input value
+5) let var_name = useMemo(() => function_call, [dependencies variable])
+6) import useMemo from react
+7) function_call : expensive task , dependencies : variables that change values
+8) it store(cache) value of last dependent variable result and 
+doesnot recalculate on re rendering until dependent var value change
+
+lecture 75 : useCallback Hook -- 
+1) useCallback : function reference -> cache/memoise/freeze
+2) Two usecases : 
+
+(a) prevent unnecessary re rendering of child components
+=> if state variable is updated, page is re rendered 
+which might be unnecessary for child components
+** wrap child component function inside the 'React.memo'
+=> sending function as props make it fail , i.e,child ui is re rendered
+=> since parent function is recreated and hence child function needed to be re rendered.
+## wrap passing function into useCallback hook like this : 
+const func_name = useCallback(() => {
+    //function work
+  },[dependencies])
+# it takes dependencies on which function is regenerated 
+otherwise function is freezed with initial values taken
+Not regenerated
+
+(b) to prevent expensive component to run again and again
+function recreation is stop (except for dependency)
+useMemo : memoise result/value, stop function rerednering
+useCallback : function reference memoise, function rerenders but not regenerated
+
+Lecture 76 : Paste code/note saving app
+1) Use : React, Local Storage, tailwind, Redux
+2) install dependencies : tailwind, react-router-dom, react-Redux
+3) local storage stores data in form of key-value pair
+
+*******if all lower case, and no special character(except -)/space => vite directly use app name as package name
+and if not , it asked confirmation by making it according to npm rule

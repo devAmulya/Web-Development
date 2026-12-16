@@ -25,6 +25,7 @@ function App() {
   let timerRef = useRef(null);
   const [time, setTime] = useState(0);
   function startTimer(){
+    if(timerRef.current !== null) return;
     timerRef.current = setInterval(() => {
       setTime(time => time+1)
     },1000);

@@ -19,7 +19,7 @@ function App() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div>
         <label>First Name: </label>
-        <input type="text" className={errors.firstName ? 'input-error': ""} {...register('firstName', {required: true, minLength:{value:3, message:'Min length is 3'}, maxLength:{value:6, message:'Max length is 6'}})} />
+        <input type="text" className={errors.firstName ? 'input-error': ""} {...register('firstName', {required: {value:true, message: 'Cannot leave empty'}, minLength:{value:3, message:'Min length is 3'}, maxLength:{value:6, message:'Max length is 6'}})} />
         {errors.firstName && <p className='error-msg'>{errors.firstName.message}</p>}
       </div>
       <br />

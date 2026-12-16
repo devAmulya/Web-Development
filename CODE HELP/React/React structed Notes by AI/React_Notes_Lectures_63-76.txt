@@ -1,0 +1,114 @@
+REACT NOTES (Lecture 63–76)
+(Lectures 61 and 62 skipped as requested)
+
+Lecture 63 – Hooks & useState
+• Hooks let function components use React features (state, effects, context, etc.).
+• useState stores component state and triggers re-render when updated.
+• Syntax: const [count, setCount] = useState(0);
+• Update using setCount(count + 1); for updates based on previous state use setCount(prev => prev + 1).
+• Each component can maintain its own state. Import useState from 'react'.
+
+Lecture 64 – Props.children & Function Props
+• props.children = content placed between a component's opening and closing tags: <Card>...</Card>.
+• Alternative: pass content using a normal prop; children is useful for reusable wrappers.
+• Higher-order component (HOC): a function that takes a component and returns an enhanced component (wrapper pattern).
+• Functions can be passed as props (callbacks); receive via props and call on an event/action.
+
+Lecture 65 – Lifting State Up
+• Used when sibling components need to share the same data/state.
+• Move shared state to their closest common parent.
+• Parent passes state down as props and passes setter/callback to child for updates.
+• Keeps one source of truth; both children stay in sync.
+
+Lecture 66 – Conditional Rendering
+• Render different UI based on a condition/flag.
+• Methods: if/else, ternary (condition ? A : B), logical && (condition && <Component />), early return.
+• Use && when the false case should render nothing; avoid numeric left-hand values that may render 0.
+
+Lecture 67 – Event Handling
+• Attach React events in camelCase: onClick, onChange, onSubmit, etc.
+• Pass a function: onClick={handleClick}; use () => handleClick(arg) to pass arguments.
+• onClick={alert('...')} invokes immediately during render; pass a function instead.
+• Event object gives event details; use e.preventDefault() to stop default browser action.
+• Bubbling: event moves from target up through ancestors; use e.stopPropagation() to stop it.
+
+Lecture 68 – useEffect
+• useEffect runs side-effect code after rendering (e.g., API calls, subscriptions, timers, document title).
+• Syntax: useEffect(() => { /* effect */ return () => { /* cleanup */ }; }, [dependencies]);
+• No dependency array: runs after every render.
+• []: runs after initial mount (and cleanup on unmount; development StrictMode may run an extra setup/cleanup cycle).
+• [a, b]: runs after mount and whenever a or b changes.
+• Cleanup runs before the effect reruns and when the component unmounts; use it to clear timers/listeners or unsubscribe.
+• Multiple useEffect hooks can be used for separate effects.
+• State updates can cause re-render; effects should avoid unnecessary update loops.
+• StrictMode in development may intentionally re-render components and re-run effects to help detect bugs; this is not the normal production behaviour.
+
+Lecture 69 – useContext
+• Prop drilling: passing props through intermediate components that do not need them.
+• Context shares values with deeply nested components without passing props at every level.
+• Steps: create context with createContext(); wrap relevant tree in <UserContext.Provider value={...}>; read with useContext(UserContext).
+• Import the context where needed. Provider value can contain data and functions.
+• Multiple/nested contexts are allowed. Context is useful for shared values (theme, user); it is not automatically a full state-management replacement.
+
+Lecture 70 – React Router
+• React Router enables client-side navigation between views without full page reloads.
+• Install: npm i react-router-dom.
+• Define routes with path and element, then provide router using <RouterProvider router={router} />.
+• Path params: define /users/:id; read with useParams().
+• Query params: read from URL using useSearchParams().
+• Navigate in code with useNavigate(); call navigate('/path') in an event handler.
+• Nested routes: define children routes; parent uses <Outlet /> where child route renders.
+• Fallback route: path="*" for a custom 404 page. errorElement handles route errors.
+• Use <Link to="/about"> instead of <a href="/about"> to avoid full-page reload.
+• <NavLink> is useful for navigation styling; it provides active/pending state.
+
+Lecture 71 – React Hook Form
+• Library for handling forms with less boilerplate and fewer unnecessary re-renders.
+• Install: npm i react-hook-form; use useForm().
+• Common methods: register, handleSubmit, watch, formState.errors.
+• Connect input: <input {...register('firstName')} />; field name becomes the submitted data key.
+• Validation rules go in register, e.g. required, minLength, pattern; custom messages use { value, message }.
+• handleSubmit(onSubmit) validates and passes form data to onSubmit.
+• Show errors with errors.firstName?.message.
+• formState also provides flags such as isSubmitting and isSubmitted.
+• Disable submit while submitting with disabled={isSubmitting}.
+
+Lecture 72 – Redux Toolkit
+• Redux provides a central store for shared application state; avoids complex prop drilling.
+• Terms: state = data; action = description of an event (may carry payload); reducer = updates state based on action; slice = feature state + reducers/actions; store = holds all slices.
+• Install: npm i @reduxjs/toolkit react-redux.
+• Create slice with createSlice({ name, initialState, reducers }); export actions and reducer.
+• Configure store with configureStore({ reducer: { feature: featureReducer } }).
+• Wrap app with <Provider store={store}> in main.jsx.
+• Read state using useSelector(state => state.feature); dispatch actions using useDispatch().
+• createAsyncThunk handles async work/API requests; handle pending, fulfilled and rejected in extraReducers.
+
+Lecture 73 – useRef
+• useRef(initialValue) returns a persistent object with a .current property.
+• Changing .current does not trigger a re-render; value persists across renders.
+• Use 1: store mutable values not needed for rendering (e.g., timer ID).
+• Use 2: access DOM elements directly (focus, scroll, style, etc.).
+• Example: const inputRef = useRef(null); <input ref={inputRef} />; inputRef.current.focus().
+• Prefer state when a value must appear/update in the UI.
+
+Lecture 74 – useMemo
+• useMemo memoizes (caches) a calculated value between renders.
+• Syntax: const result = useMemo(() => expensiveCalculation(data), [data]);
+• Recalculates when a dependency changes; otherwise reuses the previous result.
+• Useful for expensive calculations or stable derived values; avoid using it for every calculation unnecessarily.
+
+Lecture 75 – useCallback
+• useCallback memoizes a function reference between renders.
+• Syntax: const handleClick = useCallback(() => { /* work */ }, [dependencies]);
+• Function is recreated when a dependency changes; include every reactive value used inside it.
+• Useful with memoized child components (React.memo) when passing callbacks, or when a stable function reference is needed.
+• React.memo can skip child re-render when props are unchanged.
+• Difference: useMemo caches a value/result; useCallback caches a function reference.
+
+Lecture 76 – Paste Code / Notes App
+• Project uses React, Local Storage, Tailwind CSS and Redux.
+• Install required packages in the project where they are used (each project has its own node_modules).
+• Local Storage stores data in browser as key–value strings; use setItem(), getItem(), removeItem().
+• Convert objects/arrays with JSON.stringify() before storing and JSON.parse() after reading.
+• Data persists across page reloads in the same browser, but is local to that browser/device.
+• Vite/npm package names should be lowercase and avoid spaces or special characters.

@@ -1,0 +1,421 @@
+REACT CODE EXAMPLES – LECTURES 63–76
+(Lectures 61 and 62 skipped)
+
+Use these alongside the short theory notes. Each example is a small revision pattern.
+
+LECTURE 63 – Hooks & useState
+Example: Counter
+```jsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <h2>{count}</h2>
+      <button onClick={() => setCount(prev => prev + 1)}>+</button>
+      <button onClick={() => setCount(prev => prev - 1)}>-</button>
+    </>
+  );
+}
+```
+Remember: setter updates state and triggers re-render. Use the previous-state form when the new value depends on the old one.
+
+LECTURE 64 – children, HOC & Function Props
+1) props.children
+```jsx
+function Card({ children }) {
+  return <div className="card">{children}</div>;
+}
+
+// Use:
+<Card><h2>Hello</h2><p>Inside the card</p></Card>
+```
+2) Function as prop (callback)
+```jsx
+function Child({ onGreet }) {
+  return <button onClick={onGreet}>Greet</button>;
+}
+
+function App() {
+  const sayHello = () => alert("Hello!");
+  return <Child onGreet={sayHello} />;
+}
+```
+3) HOC (wrapper that adds behaviour)
+```jsx
+const withMessage = (Component) => (props) => (
+  <div>
+    <p>Welcome!</p>
+    <Component {...props} />
+  </div>
+);
+
+function Profile() {
+  return <h2>My Profile</h2>;
+}
+
+const ProfileWithMessage = withMessage(Profile);
+// Render: <ProfileWithMessage />
+```
+
+LECTURE 65 – Lifting State Up
+Example: Two siblings share one input value; state lives in their parent.
+```jsx
+import { useState } from "react";
+
+function Display({ text }) {
+  return <h3>Text: {text}</h3>;
+}
+
+function ChangeText({ onChangeText }) {
+  return <button onClick={() => onChangeText("Updated!")}>Change</button>;
+}
+
+function App() {
+  const [text, setText] = useState("Hello");
+  return (
+    <>
+      <Display text={text} />
+      <ChangeText onChangeText={setText} />
+    </>
+  );
+}
+```
+
+LECTURE 66 – Conditional Rendering
+```jsx
+function Greeting({ isLoggedIn, unread }) {
+  // if/else
+  if (isLoggedIn) {
+    return <h2>Welcome back!</h2>;
+  }
+
+  // Ternary:
+  // return isLoggedIn ? <h2>Welcome</h2> : <h2>Please log in</h2>;
+
+  // Logical AND:
+  // {unread > 0 && <p>You have {unread} messages</p>}
+
+  // Early return:
+  // if (!isLoggedIn) return <p>Please log in</p>;
+
+  return <p>Please log in</p>;
+}
+```
+Use one method as needed. For &&, ensure the condition is boolean (e.g. unread > 0) to avoid rendering a stray 0.
+
+LECTURE 67 – Event Handling
+```jsx
+function Events() {
+  const handleClick = () => alert("Clicked");
+  const handleName = (e) => console.log(e.target.value);
+
+  return (
+    <div onClick={() => console.log("Parent clicked")}>
+      <button onClick={handleClick}>Click</button>
+      <button onClick={() => alert("Second button")}>Pass argument/function</button>
+      <input onChange={handleName} placeholder="Type name" />
+      <button onClick={(e) => {
+        e.stopPropagation();
+        alert("Parent click stopped");
+      }}>Stop bubbling</button>
+    </div>
+  );
+}
+```
+Wrong: onClick={alert("Hi")} (runs immediately). Correct: onClick={() => alert("Hi")}.
+Form example: onSubmit={(e) => { e.preventDefault(); /* handle data */ }}.
+
+LECTURE 68 – useEffect
+1) Every render
+```jsx
+useEffect(() => {
+  console.log("After every render");
+});
+```
+2) First mount only (empty dependency list)
+```jsx
+useEffect(() => {
+  console.log("Mounted");
+}, []);
+```
+3) When a dependency changes
+```jsx
+useEffect(() => {
+  document.title = `Count: ${count}`;
+}, [count]);
+```
+4) Cleanup (e.g. timer)
+```jsx
+useEffect(() => {
+  const id = setInterval(() => console.log("Tick"), 1000);
+  return () => clearInterval(id); // before rerun and on unmount
+}, []);
+```
+Import useEffect from "react". In development StrictMode may run an extra setup/cleanup cycle.
+
+LECTURE 69 – useContext
+Example: Share username without passing props through every level.
+```jsx
+import { createContext, useContext } from "react";
+
+const UserContext = createContext(null);
+
+function App() {
+  return (
+    <UserContext.Provider value="Aman">
+      <Profile />
+    </UserContext.Provider>
+  );
+}
+
+function Profile() {
+  return <User />;
+}
+
+function User() {
+  const username = useContext(UserContext);
+  return <h2>{username}</h2>;
+}
+```
+In a separate file, export the context and import it wherever required.
+
+LECTURE 70 – React Router
+Basic routes, links, params and navigation:
+```jsx
+import {
+  createBrowserRouter, RouterProvider, Link,
+  useParams, useNavigate
+} from "react-router-dom";
+
+function Home() {
+  return <><h2>Home</h2><Link to="/user/7">Open user</Link></>;
+}
+
+function User() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  return <><h2>User ID: {id}</h2>
+    <button onClick={() => navigate("/")}>Home</button></>;
+}
+
+const router = createBrowserRouter([
+  { path: "/", element: <Home /> },
+  { path: "/user/:id", element: <User /> },
+  { path: "*", element: <h2>404 - Not Found</h2> }
+]);
+
+function App() {
+  return <RouterProvider router={router} />;
+}
+```
+Nested route pattern:
+```jsx
+{
+  path: "/dashboard",
+  element: <Dashboard />, // Dashboard renders <Outlet />
+  children: [{ path: "profile", element: <Profile /> }]
+}
+```
+Query string example inside a component:
+```jsx
+import { useSearchParams } from "react-router-dom";
+const [params, setParams] = useSearchParams();
+const term = params.get("q"); // URL: /search?q=react
+```
+Use <NavLink to="/about">About</NavLink> for active navigation styling.
+
+LECTURE 71 – React Hook Form
+```jsx
+import { useForm } from "react-hook-form";
+
+function Signup() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting }
+  } = useForm();
+
+  const onSubmit = (data) => console.log(data);
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input
+        {...register("email", {
+          required: "Email is required",
+          pattern: {
+            value: /^\S+@\S+\.\S+$/,
+            message: "Enter a valid email"
+          }
+        })}
+        placeholder="Email"
+      />
+      <p>{errors.email?.message}</p>
+      <button disabled={isSubmitting}>Submit</button>
+    </form>
+  );
+}
+```
+
+LECTURE 72 – Redux Toolkit
+1) Slice (e.g. counterSlice.js)
+```jsx
+import { createSlice } from "@reduxjs/toolkit";
+
+const counterSlice = createSlice({
+  name: "counter",
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => { state.value += 1; },
+    addBy: (state, action) => { state.value += action.payload; }
+  }
+});
+
+export const { increment, addBy } = counterSlice.actions;
+export default counterSlice.reducer;
+```
+2) Store (store.js)
+```jsx
+import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "./counterSlice";
+
+export const store = configureStore({
+  reducer: { counter: counterReducer }
+});
+```
+3) Provider (main.jsx)
+```jsx
+import { Provider } from "react-redux";
+import { store } from "./store";
+
+root.render(
+  <Provider store={store}><App /></Provider>
+);
+```
+4) Read & update state in a component
+```jsx
+import { useSelector, useDispatch } from "react-redux";
+import { increment, addBy } from "./counterSlice";
+
+function Counter() {
+  const value = useSelector(state => state.counter.value);
+  const dispatch = useDispatch();
+
+  return <>
+    <h2>{value}</h2>
+    <button onClick={() => dispatch(increment())}>+1</button>
+    <button onClick={() => dispatch(addBy(5))}>+5</button>
+  </>;
+}
+```
+Async thunk pattern:
+```jsx
+export const fetchUsers = createAsyncThunk("users/fetch", async () => {
+  const res = await fetch("/api/users");
+  return res.json();
+});
+
+// In createSlice: extraReducers: (builder) => builder
+// .addCase(fetchUsers.pending, ...)
+// .addCase(fetchUsers.fulfilled, (state, action) => { state.items = action.payload })
+// .addCase(fetchUsers.rejected, ...)
+```
+
+LECTURE 73 – useRef
+1) Store a value without causing re-render
+```jsx
+const renderCount = useRef(0);
+renderCount.current += 1;
+```
+2) Access DOM element
+```jsx
+import { useRef } from "react";
+
+function FocusInput() {
+  const inputRef = useRef(null);
+  return <>
+    <input ref={inputRef} />
+    <button onClick={() => inputRef.current.focus()}>Focus</button>
+  </>;
+}
+```
+
+LECTURE 74 – useMemo
+Example: Cache an expensive calculation until number changes.
+```jsx
+import { useMemo, useState } from "react";
+
+function Square() {
+  const [number, setNumber] = useState(2);
+  const [theme, setTheme] = useState(false);
+
+  const result = useMemo(() => {
+    console.log("Calculating...");
+    return number * number;
+  }, [number]);
+
+  return <>
+    <p>Square: {result}</p>
+    <button onClick={() => setNumber(n => n + 1)}>Change number</button>
+    <button onClick={() => setTheme(t => !t)}>Change unrelated theme</button>
+  </>;
+}
+```
+Changing theme re-renders the component but does not recalculate the square.
+
+LECTURE 75 – useCallback
+Example: Keep callback reference stable for a memoized child.
+```jsx
+import { memo, useCallback, useState } from "react";
+
+const Child = memo(function Child({ onAdd }) {
+  console.log("Child rendered");
+  return <button onClick={onAdd}>Add</button>;
+});
+
+function Parent() {
+  const [count, setCount] = useState(0);
+  const [theme, setTheme] = useState(false);
+
+  const add = useCallback(() => {
+    setCount(c => c + 1);
+  }, []);
+
+  return <>
+    <p>{count}</p>
+    <Child onAdd={add} />
+    <button onClick={() => setTheme(t => !t)}>Change theme</button>
+  </>;
+}
+```
+useCallback caches the function reference; React.memo can then skip child rendering when its props are unchanged.
+
+LECTURE 76 – Local Storage (Notes App)
+```jsx
+import { useEffect, useState } from "react";
+
+function Notes() {
+  const [note, setNote] = useState(
+    () => localStorage.getItem("note") || ""
+  );
+
+  useEffect(() => {
+    localStorage.setItem("note", note);
+  }, [note]);
+
+  return <textarea
+    value={note}
+    onChange={(e) => setNote(e.target.value)}
+    placeholder="Write your note..."
+  />;
+}
+```
+Store objects/arrays:
+```jsx
+localStorage.setItem("notes", JSON.stringify(notes));
+const savedNotes = JSON.parse(localStorage.getItem("notes") || "[]");
+localStorage.removeItem("notes");
+```
+Local Storage stores strings and persists in that browser/device. Avoid storing sensitive information in it.
