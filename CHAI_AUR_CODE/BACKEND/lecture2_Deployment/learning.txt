@@ -1,0 +1,43 @@
+#Basic Needs : Node.js, npm, express(It listens), moongose - MERN
+/ - home route
+
+#starting a fresh backend application
+npm init and npm init -y
+
+Express:  web framework
+npm install express
+
+script : provide any running command with a name. 
+ex : start : "node index.js" , npm run start
+
+Basic Code Structure:
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/', (req, res) => {
+    res.send('Hello World!')
+})
+app.listen(port, () => {
+    console.log('Example app listening on port ${port}')
+})
+
+# importing express and then creating a backend app which will handle all request through app command
+app.get => get request on app, app.listen => app is listening to request
+app.get =? normal js function with parameters as path and callback function to implement
+callback usually involves having req, res => req for request and its related things, and response for response and its related things
+
+res.send() can send any data like text, html elements,etc.
+res.json() sends json data, alot of different methods.
+Backend app doesnot re render or hot reload with changes, so need to rebuild/restart
+
+.env : we cannot push all data as normal code, their are sensitive data
+So we create them as environment variables, where we utilise them to fill areas of sensitivedata without actually encoding it
+node 20+ have inbuilt env file handle natively 
+dotenv : handles env + provide variable expansion and loading multiple .env with priority
+npm i dotenv, then create .env
+require('dotenv').config() in top of file and then utilise anywhere neeed like : process.env.PORT
+
+There are alot of options for production grade like aws, railway, digital ocean, heroku, seenode, render, cyclic
+
+.gitignore : ignores uploading on git
