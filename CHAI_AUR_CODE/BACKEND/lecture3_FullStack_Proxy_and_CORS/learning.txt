@@ -1,0 +1,32 @@
+1) Import comes from two commonJs : const express = require('express') and
+ModuleJs : import express from 'express'
+Directly using modulejs part can cause error without mentioning what type of js to use
+Add "type" : "module" in package.json
+2) Frontend console vs backend console
+3) Easier to read api data through coonverting data (ex: json data into a tree)
+4) React Part : vite etc are bundlers and chain and they just bundles data into html, css, js for browser
+5) Libraries like react query, fetch , axios to send api request. 
+axios is specially for web request like for loading, how data is combining, failure handler, etc
+axios provide https method call by taking api request, giving a response which can be utilised using '.then' and .catch for errors.
+example using response.data to access data
+
+# Standards :
+(i) api looks like /api/jokes ...
+in both frontend calls and backend definition (using api keyword in backend and not writing hardcoded port in frontend).
+Using Proxys for frontend calls put down into config files
+each chain tool provide different proxy methods.
+# express default run is http not https, https require ssl certification
+
+6) CORS : Cross Origin Resource Sharing
+# Doesnot allow direct access to server resources with any Origin
+# CORS prevent unallowerd access to backend through checking origins
+# Solutions to handle this : 
+(i) using cors library, to whitelist or allow url(origins)
+-> In production, whitelisting works different by not hardcoding url
+(ii) Because of proxy, origins can became same
+
+7) Bad practice(some in industry use but bad) : creating build files and keeping it in backend folder 
+to serve static assets.
+It saves different deployment and price but if any changes to frontend, they are not reflected back
+need rebuild and to push again.
+Good : keep them separated.
