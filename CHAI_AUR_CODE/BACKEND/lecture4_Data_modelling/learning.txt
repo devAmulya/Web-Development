@@ -1,0 +1,26 @@
+1) First thing in backend : what to store and then how.
+create data points through er diagrams.
+2) Data Modelling - process of organizing, structuring and representing data for efficient operations in database
+# Creating a form of model for data.
+Data Modelling tools: moon modeler, eraser.io
+# Mongoose : elegant mongodb object modelling for node.js
+3) Usual pattern to make model : name.model.js
+4) basic syntax : 
+import mongoose from "mongoose"  // importing moongoose module
+const userSchema = new mongoose.Schema({}) // creating mongoose schema structure
+export const User = mongoose.model("Name of model", userSchema) // create a model in mongodb and then expert
+5) Database name changes in mongodb converting all uper caps to lower form and adding plurality('s)
+ALso mongodb handles data in form of objects
+We can pass various fields if we create a field using object
+Normal approach: username: String, or 
+Other : username: {
+    type: String,
+    reuired: true
+}
+types: string, boolean, Number, array, array of objects
+# Properties like tupe, required, default, unique, lowercase, Validators with custom messages etc
+createdAt, updatedAt at by enabling timestamps true through second object
+For custom messages : required: [true, "message"];
+
+To establish a relation between two models, use type : mongoose.Schema.Types.ObjectId, -> tells unique typing which tells a reference would be given
+and reference to which relation needs to establish : ref : "User" while defining objects.
