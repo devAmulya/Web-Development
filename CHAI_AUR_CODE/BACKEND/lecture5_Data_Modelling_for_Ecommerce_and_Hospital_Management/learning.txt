@@ -1,0 +1,16 @@
+Practicing Morde Data modelling
+1) Mongodb can convert category to categories(wont impact) but
+standard practise in backend is to use Category with first cap and other singular lower case
+2) Databases arenot designed to store buffer(like images, pdf etc)
+as it make it heavy or utilised to store on own server folder or aws or cloudinary which stores
+images and provides a url.
+
+3) Inline schema to create mini models to utlise in main schema.
+
+4) Using enum to provide choices based on an array
+enum : ["", "", ""]
+
+
+
+
+
