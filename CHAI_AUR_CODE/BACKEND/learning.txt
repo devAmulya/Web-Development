@@ -1,0 +1,46 @@
+lecture6_Setup_Professional_Backend
+1) Photos: 
+standards: keeping temporily on server before uploading on third party
+to prevent crash loss of data and provide later uploading
+2) .gitkeep to keep folders without actual data on github to track.
+.gitignore to prevent sensitive and unwanted data to be uploaded on github
+there are .gitignore generators
+3) .env for environment variables and .env.example to tell sample env file
+4) TO prevent from starting and stopping everytime to refresh : 
+Nodemon, restarts server
+install and update script in package.json
+5) Follows basic stucture of having whole backend code in src divided btw controllers, db, utils, middlewares, models, routes
+(others include constants, app, index,etc)
+6) prettier to provide basic sturcture of a programming.
+.prettierrc : configuration, .prettierignore : what prettier ignores
+
+lecture7_Connect_Database_and_Deugging
+1) Allowing access from all ip is not a production approach(only in dev or personal)
+=> Only allow single or only backend machines ip in prod
+ALl ip: 0.0.0.0/0
+2) dotenv for env file handling
+3) Utilise error handling in backend always(try catch or promises)
+4) Use Async for talking to database(database can be continent afar causing latency)
+5) JS feature: Iffy -> immediate execution of arrow function
+( async () => {})()
+Put ; in front of iffy to prevent issues and problems from not using ; in prev statement
+
+const connectDB = async () => {
+    try {
+        const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`);
+        console.log(`\n MongoDB connected !! DB Host: ${connectionInstance.connection.host}`);
+    } catch (error) {
+        console.log("MONGODB connection error", error);
+        process.exit(1);
+    }
+}
+
+export default connectDB
+
+-> to connection a db : mongoose.connect()
+-> each connection provides us with a connectionInstance, which can be utlise to analyze, Includes infor like host.
+-> process.exit() : exits out of current process, there are other operations which can be implemented on process
+
+6) Load your environment variables in the main file
+import dotenv from 'dotenv'
+dotenv.config({path: './env})
