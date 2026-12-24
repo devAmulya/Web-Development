@@ -1,0 +1,47 @@
+lecture 9 : User and Video Model with hooks and JWT
+1) mongodb generated id and save it in bson data(binary json)
+-> mongodb converts whole object data into a binary representation ansd store it as id
+2) Destructure frequently used function
+import monngoose, {Schema} from "mongoose";
+3) CLoudinary not only store media but can provide some parameters
+
+4) Aggregation & Pagiination Queries :
+npm i mongoose-aggregate-paginate-v2 
+# MOngoose allow plugins like middlewares to attach different modules with our schema
+videoSchema.plugin(mongooseAggragratePaginate) 
+5) bcrypt for nodejs
+bcryptjs : optimise bcrypt in plain js with 0 dependencies
+## This helps you to encrypt passwords
+6) JWT : Json web token
+Used for token utilisation
+It have 3 components :  
+a) header : 
+b) payload : data to be send(ecrypted)
+c) signature : verify thing which connects hash value generated throguh header, payload and secret
+-> THis secret helps making token unique (256 bit code)
+
+#Both bcrypt and jwt are cryptographic based token generation
+
+7) We cannot directly encrypt password , we utilise hooks(pre hook) to utlise them
+pre("save") first do some operations beforesaving anything back to mongodb like a middleware
+While using hook, dont utlise arrow function as it doesnot have identity of 'this' which is needed to identify object
+Give callback function normally
+Callback should include next parameter so that flag can be passwed to next element(like in a middleware but here forced)
+## TO encrypt just check .isModified("field_name"), if not change  next()
+else this.password = await bcrypt.hash(this.password, salt rounds to hash);
+
+8) Mongoose also give custom methods to implement in mongoose
+(Like in sql, we need to create separate function in js to run queries but mongoDB, mongoose directly provides methods, so to use custom methods)
+userSchema.methods.isPasswordCorrect = async function(password){
+    return await bcrypt.compare(password, this.password)
+}
+bcrypt provide various options like hash, compare to operate with encrypted data
+
+9) JWT : A bearer token(whoever has token, he is correct) ,i.e. whoever bearer token, we send data
+jwt has .sign, where we pass data, privatekey, { algorithm, expiry, .. } etc
+
+we keep private key, expiry in  env 
+There are two types of token : 
+access token - it gave us access to protected routes(short lived)
+refresh token : generate new access token(log lived)
+We can generate them using jwt.sign and create methods middleware to generate in between data access
