@@ -45,3 +45,23 @@ There are two types of token :
 access token - it gave us access to protected routes(short lived)
 refresh token : generate new access token(log lived)
 We can generate them using jwt.sign and create methods middleware to generate in between data access
+
+lecture 10: File Upload
+1) CLoudinary: popular file storage 
+npm i CLoudinary for cloaudinary
+npm i multer
+import {v2 as cloudinary} from "cloudinary"
+config cloudinary
+Wrap it in try catch as it can fail
+cloudinary.v2.uploader.upload("https://upload", {
+    //Provides various features like resource_type
+})
+It provide a respone with url and other details
+2) package multer : express package to Upload
+-> can be utilised to create a middleware for Upload
+-> benefit as it helps separate uploading in between of request received and response sent
+3) Production grade: Create a temporary local storage of files on server before uploading to external source
+Providess backup for retry in case of errors or crash
+4) fs : file system - provides operation related to file in nodejs
+fsPromises.unlink(path) : removes file link and then you remove from server
+5) Dont utilise original name to save files on server, provide custom name or suffic
