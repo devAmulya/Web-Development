@@ -1,0 +1,24 @@
+Lecture 12: Router and controller with debugging
+1) Controller and router serve their own function
+2) router routes specific api request based on their root path
+import { Router } from "express";
+const router = Router()
+export default router
+
+import this in main /app/index js as per project 
+wherever asigning instead of top
+Utilise using middleware("use" instead of "get" in router)
+=> assign controllers like router.route("/register").post(registerUser) or router.post("/register", registerUser)
+
+we write api and its version to maintain in backend
+
+3) Controller provides checklist of incoming data before performing actual interaction with model
+
+
+
+
+
+
+
+
+4) service interacts with database models
