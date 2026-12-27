@@ -65,3 +65,30 @@ Providess backup for retry in case of errors or crash
 4) fs : file system - provides operation related to file in nodejs
 fsPromises.unlink(path) : removes file link and then you remove from server
 5) Dont utilise original name to save files on server, provide custom name or suffic
+
+lecture 11) Http : Hyper text transfer protocol
+1) URL, URN , URI: Uniform resource locator, name, indenitifier
+2) Http headers
+metadata : key value sent along request and response
+catching, authentication, manage state
+request header : client data, response headers : from server
+representation header : encoding/compression, payload headers : data
+3) Most common headers  :
+accept: application/json
+user-agent, authorization, content-type, cookie, cache-control
+4) CORS and security headers
+5) Http methods : basic set of operations that can be used to interact with server
+GET: retreive, POST : interact with resource(mostly add)
+PUT: replace a resource, PATCH: change partial part of a resource
+DELETE: remove a resource, QUERY: for retreiving data with large data QUERY
+Less used: OPTIONS: what operations are available, TRACE: loopback test(get same data); for debugging
+HEAD: no mesg bogy(only head)
+6) Status Code: 
+    1xx Informational
+    2xx Success
+    3xx Redirection
+    4xx client errors
+    5xx server errors
+100: continue, 102: processing, 200: ok, 201: created, 202: accepted, 307: temporary redirect, 308: permanent redirect
+400: bad request, 401: unauthorized, 402: payment required, 403: forbidden(not allowed to you to access), 404: not found
+500: internal server error, 504: gateaway timeout
