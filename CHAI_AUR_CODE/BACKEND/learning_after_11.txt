@@ -13,12 +13,31 @@ Utilise using middleware("use" instead of "get" in router)
 we write api and its version to maintain in backend
 
 3) Controller provides checklist of incoming data before performing actual interaction with model
-
-
-
-
-
-
-
-
 4) service interacts with database models
+
+lecture 12 : Logic Buidling with register Controller
+1) we can put middleware in .post to handle upload in routes before directly sending to controller
+like adding upload.fields([
+    {
+        name: "avatar",
+        maxCount: 1
+    }
+]
+
+=> Provides access to req.files?.avatar[0]?.path
+
+2) Put down your complete actions before creating a controller like
+retrieval, validation, existed, file handling, object creation, etc
+
+3) .some provide validation method where we can check for anyfield in array do our condition hold true
+i.e, it checks for any element in array does condition hold true, if for any true, it gives true as answer
+
+4) Production level got usually have different files for validation function to be imported
+
+5) findOne: finds if this field data exist or not
+using $, we can define operators like and, or to apply conditionality
+$or: [{ username }, { email }]
+
+6) TO not receive some of user details in the database use 
+const createdUser = await User.findById(user._id).select("-password -refreshToken")
+
