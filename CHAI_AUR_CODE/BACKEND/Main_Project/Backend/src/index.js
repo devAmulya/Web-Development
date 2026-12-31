@@ -1,12 +1,8 @@
-import {app} from './app.js'
-import dotenv from "dotenv"
+import dotenv from "dotenv/config"
 // import mongoose from "mongoose";
 // import { DB_NAME } from "./constants";
+import {app} from './app.js'
 import connectDB from "./db/index.js";
-
-dotenv.config({
-    path: './.env'
-});
 
 connectDB()
 .then(

@@ -15,7 +15,7 @@ we write api and its version to maintain in backend
 3) Controller provides checklist of incoming data before performing actual interaction with model
 4) service interacts with database models
 
-lecture 12 : Logic Buidling with register Controller
+lecture 13 : Logic Buidling with register Controller
 1) we can put middleware in .post to handle upload in routes before directly sending to controller
 like adding upload.fields([
     {
@@ -41,3 +41,15 @@ $or: [{ username }, { email }]
 6) TO not receive some of user details in the database use 
 const createdUser = await User.findById(user._id).select("-password -refreshToken")
 
+lecture 14 : Using postman
+1) In Production, we usually create postman collections
+2) ES Modules Import Hoisting: Static imports are evaluated before the main module's code executes, regardless of their position in the file.
+Therefore, dotenv.config() may run after dependent modules (like Cloudinary) initialize. Use import "dotenv/config" to load environment variables before application dependencies.
+3) In modern Mongoose async pre-hooks, use Promises instead of next(); Mongoose automatically waits for the async function to complete.
+4) wherever doubt exist, use ?. to check undefined before accesing in more deeper chain
+5) Cloudinary doesnot give error but an empty string when local path isnot given
+6) Postman : 
+(i) create collections and add request in that
+(ii) configure environmnet to shorten the repetitive code in url
+
+lecture 15 : 
