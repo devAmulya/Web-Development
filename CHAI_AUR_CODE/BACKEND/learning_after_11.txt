@@ -52,4 +52,19 @@ Therefore, dotenv.config() may run after dependent modules (like Cloudinary) ini
 (i) create collections and add request in that
 (ii) configure environmnet to shorten the repetitive code in url
 
-lecture 15 : 
+lecture 15 : Access Token, Refresh Token, Middleware and cookies
+1) Access Token : short lived, for authentication
+2) refresh Token : long lived, used for getting access token if matched
+3) Methods predefined through mongoose are assessed using model variable whereas customised functions are accessed through instance variable
+4) await user.save({ validateBeforeSave: false})
+Allows bypass validation in mongoose(sometimes save requires password to and other required field to be given again but it is not there or not required)
+5) when we use .findOne or findById , we can pass select("-field1 -field2") to eliminate unnecessary data access
+6) Cookies : 
+Options - httpOnly : true, secure : true - allows only api(server) to change cookie, otherwise anyone(like frontend) can modiefy
+return res.status(200)
+    .cookie("accessToken", accessToken, options)
+    .cookie() : use to send cookie(put values in bracket of cookies)
+7) Middleware : do some operations before reaching final port
+8) cookies access in req for tokens or utilisation of req.header like authorization Bearer <Token>
+9) In prod, if res is not used, they are replaced by _ sometimes.
+#Forgot try catch in vscode, select whole code type try and select from the dropdown through enter. automaticallytransfers data in that
